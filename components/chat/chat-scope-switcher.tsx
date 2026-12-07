@@ -89,7 +89,13 @@ export function ChatScopeSwitcher({ onScopeChange }: { onScopeChange?: (scope: C
             </button>
 
             {open && portalTarget && createPortal(
-                <div className={`chat-scope-modal-layer${portalTarget === document.body ? " chat-scope-viewport-layer" : ""}`} role="dialog" aria-modal="true" aria-label="筛选主页内容">
+                <div
+                    className={`chat-scope-modal-layer${portalTarget === document.body ? " chat-scope-viewport-layer" : ""}`}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="筛选主页内容"
+                    onTouchMove={(e) => e.stopPropagation()}
+                >
                 <BottomSheet title="筛选主页内容" onClose={() => setOpen(false)}>
                     <div className="flex flex-col pb-8">
                         <div className="menu-group">

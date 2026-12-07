@@ -35,9 +35,8 @@
 }
 
 .chat-scope-modal-layer .modal-sheet {
-  max-height: 82vh !important;
-  max-height: 82dvh !important;
-  height: auto !important;
+  max-height: 82% !important;
+  height: 82% !important;
   display: flex !important;
   flex-direction: column !important;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -46,11 +45,11 @@
 .chat-scope-modal-layer .modal-body {
   flex: 1 1 auto !important;
   min-height: 0 !important;
-  max-height: calc(82vh - 60px) !important;
-  max-height: calc(82dvh - 60px) !important;
-  overflow-y: auto !important;
+  height: 100% !important;
+  overflow-y: scroll !important;
   overflow-x: hidden !important;
   -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
   overscroll-behavior: contain !important;
 }
 
