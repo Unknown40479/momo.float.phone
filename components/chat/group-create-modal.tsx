@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { loadChatContacts, resolveChatCharacterAvatar } from "@/lib/chat-storage";
+import { loadChatContacts, resolveChatCharacterAvatar, type ChatContact } from "@/lib/chat-storage";
 import { loadCharacters } from "@/lib/character-storage";
-import { characterMatchesChatScope, resolveChatScopeUserIdentity } from "@/lib/chat-scope-storage";
+import { characterMatchesChatScope, loadChatScope, resolveChatScopeUserIdentity } from "@/lib/chat-scope-storage";
+import { findChatAltAccount } from "@/lib/chat-alt-account-storage";
 import { Character } from "@/lib/character-types";
 import { Input } from "@/components/ui/form";
 import { ChatFallbackAvatar } from "./chat-fallback-avatar";
@@ -19,12 +20,21 @@ export function GroupCreateModal({ onClose, onCreate }: GroupCreateModalProps) {
     const [groupName, setGroupName] = useState("");
     const [isSpectator, setIsSpectator] = useState(false);
 
-    const contacts = loadChatContacts();
+    const chatScope = loadChatScope();
+    const altAccount = findChatAltAccount(chatScope.chatAccountId);
+    const rawContacts: ChatContact[] = altAccount
+        ? altAccount.friendCharacterIds.map(characterId => ({
+            id: `alt-contact:${altAccount.id}:${characterId}`,
+            characterId,
+            addedAt: altAccount.createdAt,
+        }))
+        : loadChatContacts();
+
     const chars = loadCharacters();
 
-    const enriched = contacts
+    const enriched = rawContacts
         .map(c => ({ ...c, char: chars.find(ch => ch.id === c.characterId) }))
-        .filter(c => c.char && characterMatchesChatScope(c.characterId)) as (typeof contacts[number] & { char: Character })[];
+        .filter(c => c.char && characterMatchesChatScope(c.characterId, chatScope)) as (ChatContact & { char: Character })[];
 
     const toggle = (id: string) => {
         setSelectedIds(prev => {
