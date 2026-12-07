@@ -37,6 +37,16 @@
 .chat-scope-modal-layer .modal-sheet {
   max-height: calc(100% - var(--page-header-safe-top, 48px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-scope-modal-layer .modal-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sticker-delete-confirm-overlay,
