@@ -91,7 +91,7 @@ export function ChatScopeSwitcher({ onScopeChange }: { onScopeChange?: (scope: C
             {open && portalTarget && createPortal(
                 <div className={`chat-scope-modal-layer${portalTarget === document.body ? " chat-scope-viewport-layer" : ""}`} role="dialog" aria-modal="true" aria-label="筛选主页内容">
                 <BottomSheet title="筛选主页内容" onClose={() => setOpen(false)}>
-                    <div className="flex max-h-[58vh] flex-col overflow-y-auto pb-3">
+                    <div className="flex max-h-[72vh] flex-col overflow-y-auto pb-8 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
                         <div className="menu-group overflow-hidden">
                             <ScopeMenuRow
                                 icon={<MessageCircleMore size={18} />}
