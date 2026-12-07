@@ -35,18 +35,23 @@
 }
 
 .chat-scope-modal-layer .modal-sheet {
-  max-height: calc(100% - var(--page-header-safe-top, 48px));
+  max-height: 82vh !important;
+  max-height: 82dvh !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .chat-scope-modal-layer .modal-body {
-  min-height: 0;
-  flex: 1 1 auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: calc(82vh - 60px) !important;
+  max-height: calc(82dvh - 60px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
 }
 
 .sticker-delete-confirm-overlay,
