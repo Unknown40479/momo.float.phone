@@ -69,7 +69,7 @@ export function ChatScopeSwitcher({ onScopeChange }: { onScopeChange?: (scope: C
         <>
             <button
                 type="button"
-                className="page-back-btn relative"
+                className="page-back-btn relative translate-x-1"
                 aria-label="切换身份和世界观"
                 aria-expanded={open}
                 title={getChatScopeLabel(scope)}
@@ -89,10 +89,16 @@ export function ChatScopeSwitcher({ onScopeChange }: { onScopeChange?: (scope: C
             </button>
 
             {open && portalTarget && createPortal(
-                <div className={`chat-scope-modal-layer${portalTarget === document.body ? " chat-scope-viewport-layer" : ""}`} role="dialog" aria-modal="true" aria-label="筛选主页内容">
+                <div
+                    className={`chat-scope-modal-layer${portalTarget === document.body ? " chat-scope-viewport-layer" : ""}`}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="筛选主页内容"
+                    onTouchMove={(e) => e.stopPropagation()}
+                >
                 <BottomSheet title="筛选主页内容" onClose={() => setOpen(false)}>
-                    <div className="flex max-h-[72vh] flex-col overflow-y-auto pb-8 overscroll-contain" style={{ WebkitOverflowScrolling: "touch" }}>
-                        <div className="menu-group overflow-hidden">
+                    <div className="flex flex-col pb-8">
+                        <div className="menu-group">
                             <ScopeMenuRow
                                 icon={<MessageCircleMore size={18} />}
                                 label="选择小号聊天"
