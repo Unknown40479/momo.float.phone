@@ -2,10 +2,11 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronRight, Globe2, MessageCircleMore, Plus, RotateCcw, SlidersHorizontal, UserRound } from "lucide-react";
+import { Camera, Check, ChevronRight, Globe2, MessageCircleMore, Plus, RotateCcw, SlidersHorizontal, User, UserRound } from "lucide-react";
 import { BottomSheet } from "@/components/ui/modal";
 import { loadUserIdentities } from "@/lib/settings-storage";
 import { loadCharacterWorldGroups } from "@/lib/character-world-storage";
+import { fileToUserAvatarDataUrl } from "@/lib/user-avatar-image";
 import {
     CHAT_SCOPE_UPDATED_EVENT,
     clearChatScope,
@@ -177,8 +178,41 @@ export function ChatScopeSwitcher({ onScopeChange }: { onScopeChange?: (scope: C
                                                     {identities.map(identity => <option key={identity.id} value={identity.id}>{identity.name || "未命名身份"}</option>)}
                                                 </select>
                                             </label>
+                                            <div className="flex flex-col items-center gap-2 py-1">
+                                                <button
+                                                    type="button"
+                                                    className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--c-border)] bg-[var(--c-input)] active:scale-95 transition-transform"
+                                                    onClick={() => {
+                                                        const input = document.createElement("input");
+                                                        input.type = "file";
+                                                        input.accept = "image/*";
+                                                        input.onchange = async () => {
+                                                            const file = input.files?.[0];
+                                                            if (!file) return;
+                                                            try {
+                                                                const avatarUrl = await fileToUserAvatarDataUrl(file);
+                                                                setAccountDraft(current => ({ ...current, avatarUrl }));
+                                                            } catch (e) {
+                                                                console.error(e);
+                                                            }
+                                                        };
+                                                        input.click();
+                                                    }}
+                                                    title="从相册选择小号头像"
+                                                >
+                                                    {accountDraft.avatarUrl ? (
+                                                        <img src={accountDraft.avatarUrl} alt="Avatar" className="h-full w-full object-cover" />
+                                                    ) : (
+                                                        <User size={28} className="text-[var(--c-icon)]" />
+                                                    )}
+                                                    <span className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 hover:opacity-100 transition-opacity text-white">
+                                                        <Camera size={18} />
+                                                    </span>
+                                                </button>
+                                                <span className="ts-11 text-[var(--c-icon)]">点击上传小号头像</span>
+                                            </div>
                                             <label className="flex flex-col gap-1 ts-12 text-[var(--c-text)]"><span>网名</span><input className="ui-input" value={accountDraft.nickname} onChange={event => setAccountDraft(current => ({ ...current, nickname: event.target.value }))} placeholder="必填" /></label>
-                                            <label className="flex flex-col gap-1 ts-12 text-[var(--c-text)]"><span>头像地址</span><input className="ui-input" value={accountDraft.avatarUrl} onChange={event => setAccountDraft(current => ({ ...current, avatarUrl: event.target.value }))} placeholder="选填" /></label>
+                                            <label className="flex flex-col gap-1 ts-12 text-[var(--c-text)]"><span>或图片链接</span><input className="ui-input" value={accountDraft.avatarUrl?.startsWith("data:") ? "" : (accountDraft.avatarUrl || "")} onChange={event => setAccountDraft(current => ({ ...current, avatarUrl: event.target.value }))} placeholder="可直接选上方相册，或粘贴URL" /></label>
                                             <div className="grid grid-cols-2 gap-2">
                                                 <label className="flex flex-col gap-1 ts-12 text-[var(--c-text)]"><span>性别</span><input className="ui-input" value={accountDraft.gender} onChange={event => setAccountDraft(current => ({ ...current, gender: event.target.value }))} placeholder="选填" /></label>
                                                 <label className="flex flex-col gap-1 ts-12 text-[var(--c-text)]"><span>年龄</span><input className="ui-input" value={accountDraft.age} onChange={event => setAccountDraft(current => ({ ...current, age: event.target.value }))} placeholder="选填" /></label>
