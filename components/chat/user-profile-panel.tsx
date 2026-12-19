@@ -46,7 +46,7 @@ import { kvGet, kvSet, kvRemove } from "@/lib/kv-db";
 import { formatWalletAmount, getWalletBalance, loadWalletState, WALLET_UPDATED_EVENT } from "@/lib/wallet-storage";
 import { ChatFallbackAvatar } from "./chat-fallback-avatar";
 import { ChatScopeSwitcher } from "./chat-scope-switcher";
-import { findChatAltAccount } from "@/lib/chat-alt-account-storage";
+import { findChatAltAccount, updateChatAltAccount, CHAT_ALT_ACCOUNTS_UPDATED_EVENT } from "@/lib/chat-alt-account-storage";
 import {
     Loader2,
     Bell,
@@ -231,9 +231,11 @@ export function UserProfilePanel({ onClose, className }: UserProfilePanelProps) 
         };
         window.addEventListener(USER_IDENTITIES_UPDATED_EVENT, syncIdentity);
         window.addEventListener(CHAT_SCOPE_UPDATED_EVENT, syncIdentity);
+        window.addEventListener(CHAT_ALT_ACCOUNTS_UPDATED_EVENT, syncIdentity);
         return () => {
             window.removeEventListener(USER_IDENTITIES_UPDATED_EVENT, syncIdentity);
             window.removeEventListener(CHAT_SCOPE_UPDATED_EVENT, syncIdentity);
+            window.removeEventListener(CHAT_ALT_ACCOUNTS_UPDATED_EVENT, syncIdentity);
         };
     }, []);
 
@@ -247,12 +249,16 @@ export function UserProfilePanel({ onClose, className }: UserProfilePanelProps) 
         try {
             const avatarUrl = await fileToUserAvatarDataUrl(file);
             const currentScope = loadChatScope();
+            if (currentScope.chatAccountId) {
+                updateChatAltAccount(currentScope.chatAccountId, { avatarUrl });
+            }
             const altAccount = findChatAltAccount(currentScope.chatAccountId);
             const targetIdentityId = altAccount?.userIdentityId || currentIdentity.id;
             const identities = loadUserIdentities();
             saveUserIdentities(identities.map(item => (
                 item.id === targetIdentityId ? { ...item, avatarUrl } : item
             )));
+            setIdentity(resolveChatScopeUserIdentity());
         } catch (error) {
             console.error("更新用户资料头像失败", error);
             window.alert("头像读取失败，请换一张图片后重试");

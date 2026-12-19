@@ -156,11 +156,13 @@ export function ChatMessageList({ defaultAppearance = false, inspection, onClose
         };
         window.addEventListener(USER_IDENTITIES_UPDATED_EVENT, syncIdentity);
         window.addEventListener(CHAT_SCOPE_UPDATED_EVENT, syncIdentity);
+        window.addEventListener("chat-alt-accounts-updated", syncIdentity);
         window.addEventListener("settings-bindings-updated", syncIdentity);
         window.addEventListener("character-worlds-updated", syncIdentity);
         return () => {
             window.removeEventListener(USER_IDENTITIES_UPDATED_EVENT, syncIdentity);
             window.removeEventListener(CHAT_SCOPE_UPDATED_EVENT, syncIdentity);
+            window.removeEventListener("chat-alt-accounts-updated", syncIdentity);
             window.removeEventListener("settings-bindings-updated", syncIdentity);
             window.removeEventListener("character-worlds-updated", syncIdentity);
         };
