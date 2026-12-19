@@ -398,36 +398,30 @@ export function UserProfilePanel({ onClose, className }: UserProfilePanelProps) 
                     {/* User Info & Stats Block */}
                     <div className="flex items-center gap-5 px-6 pt-2 pb-4">
                         {/* Avatar */}
-                        <div className="relative shrink-0">
-                            <button
-                                type="button"
-                                className="w-[84px] h-[84px] rounded-full overflow-hidden bg-[var(--c-card)] border-2 border-white/50 shadow-sm flex items-center justify-center relative active:scale-[0.97] transition-transform"
-                                style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}
-                                onClick={() => profileAvatarInputRef.current?.click()}
-                                aria-label="更换用户资料头像"
-                                title="点击更换用户资料头像"
-                            >
-                                {identity?.avatarUrl ? (
-                                    <img src={identity.avatarUrl} alt="User Avatar" className="w-full h-full object-cover" />
-                                ) : (
-                                    <User size={38} color="var(--c-icon)" />
-                                )}
-                                <span className="absolute right-0 bottom-0 w-6 h-6 rounded-full bg-black/65 text-white flex items-center justify-center border-2 border-white/80">
-                                    <Camera size={12} />
-                                </span>
-                            </button>
+                        <label
+                            className="relative shrink-0 block cursor-pointer w-[84px] h-[84px] rounded-full overflow-hidden bg-[var(--c-card)] border-2 border-white/50 shadow-sm flex items-center justify-center active:scale-[0.97] transition-transform"
+                            style={{ boxShadow: "0 4px 20px rgba(0,0,0,0.06)" }}
+                            title="点击从相册更换头像"
+                        >
+                            {identity?.avatarUrl ? (
+                                <img src={identity.avatarUrl} alt="User Avatar" className="w-full h-full object-cover pointer-events-none" />
+                            ) : (
+                                <User size={38} color="var(--c-icon)" className="pointer-events-none" />
+                            )}
+                            <span className="absolute right-0 bottom-0 w-6 h-6 rounded-full bg-black/65 text-white flex items-center justify-center border-2 border-white/80 pointer-events-none">
+                                <Camera size={12} />
+                            </span>
                             <input
-                                ref={profileAvatarInputRef}
                                 type="file"
                                 accept="image/*"
-                                className="hidden"
+                                className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10"
                                 onChange={event => {
                                     const file = event.target.files?.[0];
                                     event.target.value = "";
                                     void handleProfileAvatarChange(file);
                                 }}
                             />
-                        </div>
+                        </label>
 
                         {/* Info & Stats */}
                         <div className="flex flex-col flex-1 justify-center gap-2">
